@@ -277,6 +277,16 @@ type WebhookConfig struct {
 	// No Tolerations are added by default.
 	// +kubebuilder:validation:Optional
 	Tolerations []corev1.Toleration `json:"tolerations,omitempty"`
+	// HostNetwork controls whether the webhook server pod uses the host's network namespace.
+	// Required on clusters where the control plane cannot reach pod-CIDR IPs (e.g. EKS with Cilium CNI).
+	// Defaults to false.
+	// +kubebuilder:validation:Optional
+	HostNetwork *bool `json:"hostNetwork,omitempty"`
+	// DNSPolicy sets the DNS policy for the webhook server pod.
+	// Should be set to ClusterFirstWithHostNet when HostNetwork is true.
+	// Defaults to ClusterFirst.
+	// +kubebuilder:validation:Optional
+	DNSPolicy *corev1.DNSPolicy `json:"dnsPolicy,omitempty"`
 	// Replicas defines the number of desired DevWorkspace Webhook Server pods.
 	// Defaults to 2.
 	// +kubebuilder:validation:Minimum=1

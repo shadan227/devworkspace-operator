@@ -110,6 +110,8 @@ func getSpecDeployment(webhooksSecretName, namespace string) (*appsv1.Deployment
 					Annotations: server.WebhookServerAppAnnotations(),
 				},
 				Spec: corev1.PodSpec{
+					HostNetwork:  globalConfig.Webhook.HostNetwork,
+					DNSPolicy:    globalConfig.Webhook.DNSPolicy,
 					NodeSelector: globalConfig.Webhook.NodeSelector,
 					Tolerations:  globalConfig.Webhook.Tolerations,
 					Containers: []corev1.Container{

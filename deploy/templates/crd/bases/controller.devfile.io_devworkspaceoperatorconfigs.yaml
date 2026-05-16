@@ -116,6 +116,18 @@ spec:
                   - The devworkspace-controller-manager pod must be terminated and recreated for the
                     DevWorkspace Webhook Server deployment to be updated.
                 properties:
+                  dnsPolicy:
+                    description: |-
+                      DNSPolicy sets the DNS policy for the webhook server pod.
+                      Should be set to ClusterFirstWithHostNet when HostNetwork is true.
+                      Defaults to ClusterFirst.
+                    type: string
+                  hostNetwork:
+                    description: |-
+                      HostNetwork controls whether the webhook server pod uses the host's network namespace.
+                      Required on clusters where the control plane cannot reach pod-CIDR IPs (e.g. EKS with Cilium CNI).
+                      Defaults to false.
+                    type: boolean
                   nodeSelector:
                     additionalProperties:
                       type: string

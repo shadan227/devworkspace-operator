@@ -263,6 +263,12 @@ func mergeConfig(from, to *controller.OperatorConfiguration) {
 		if from.Webhook.Tolerations != nil {
 			to.Webhook.Tolerations = from.Webhook.Tolerations
 		}
+		if from.Webhook.HostNetwork != nil {
+			to.Webhook.HostNetwork = from.Webhook.HostNetwork
+		}
+		if from.Webhook.DNSPolicy != nil {
+			to.Webhook.DNSPolicy = from.Webhook.DNSPolicy
+		}
 		if from.Webhook.Replicas != nil {
 			to.Webhook.Replicas = from.Webhook.Replicas
 		}
@@ -636,6 +642,12 @@ func GetCurrentConfigString(currConfig *controller.OperatorConfiguration) string
 				webhookTolerations = append(webhookTolerations, toleration.String())
 			}
 			config = append(config, fmt.Sprintf("webhook.tolerations=[%s]", strings.Join(webhookTolerations, ", ")))
+		}
+		if webhook.HostNetwork != nil && *webhook.HostNetwork != *defaultConfig.Webhook.HostNetwork {
+			config = append(config, fmt.Sprintf("webhook.hostNetwork=%t", *webhook.HostNetwork))
+		}
+		if webhook.DNSPolicy != nil && *webhook.DNSPolicy != *defaultConfig.Webhook.DNSPolicy {
+			config = append(config, fmt.Sprintf("webhook.dnsPolicy=%s", *webhook.DNSPolicy))
 		}
 		if webhook.Replicas != nil && *webhook.Replicas != *defaultConfig.Webhook.Replicas {
 			config = append(config, fmt.Sprintf("webhook.replicas=%d", *webhook.Replicas))

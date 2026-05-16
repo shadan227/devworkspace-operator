@@ -126,14 +126,6 @@ spec:
                       Server pod(s).
                       No NodeSelectors are added by default.
                     type: object
-                  replicas:
-                    default: 2
-                    description: |-
-                      Replicas defines the number of desired DevWorkspace Webhook Server pods.
-                      Defaults to 2.
-                    format: int32
-                    minimum: 1
-                    type: integer
                   tolerations:
                     description: |-
                       Tolerations defines the array of Kubernetes pod tolerations to apply to the DevWorkspace Webhook
@@ -177,6 +169,26 @@ spec:
                           type: string
                       type: object
                     type: array
+                  hostNetwork:
+                    description: |-
+                      HostNetwork controls whether the webhook server pod uses the host's network namespace.
+                      Required on clusters where the control plane cannot reach pod CIDR IPs (e.g. EKS with Cilium CNI).
+                      Defaults to false.
+                    type: boolean
+                  dnsPolicy:
+                    description: |-
+                      DNSPolicy sets the DNS policy for the webhook server pod.
+                      Should be set to ClusterFirstWithHostNet when HostNetwork is true.
+                      Defaults to ClusterFirst.
+                    type: string
+                  replicas:
+                    default: 2
+                    description: |-
+                      Replicas defines the number of desired DevWorkspace Webhook Server pods.
+                      Defaults to 2.
+                    format: int32
+                    minimum: 1
+                    type: integer
                 type: object
               workspace:
                 description: |-
